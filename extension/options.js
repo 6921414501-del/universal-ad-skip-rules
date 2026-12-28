@@ -5,7 +5,7 @@ function validateCustom(rules){
   if(!Array.isArray(rules)||rules.length>1000) throw Error("Expected JSON array (max 1000)");
   for(const rule of rules){
     if(!rule||typeof rule.id!=="string"||!Array.isArray(rule.domains)||!Array.isArray(rule.actions)) throw Error("Invalid rule");
-    if(!rule.domains.every(d=>typeof d==="string"&&/^(?:\*\.)?[a-z0-9.-]+$/i.test(d))) throw Error("Invalid domain");
+    if(!rule.domains.every(d=>typeof d==="string"&&/^(?:\*|(?:\*\.)?[a-z0-9.-]+)$/i.test(d))) throw Error("Invalid domain");
     if(!rule.actions.every(a=>a&&["click","hide"].includes(a.type)&&typeof a.selector==="string"&&a.selector.length<=500&&(!a.text||typeof a.text==="string"))) throw Error("Invalid action");
   }
   return rules;

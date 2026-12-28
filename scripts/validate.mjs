@@ -8,7 +8,7 @@ assert.ok(Array.isArray(feed.rules),"rules must be array");
 for(const rule of feed.rules){
   assert.ok(typeof rule.id==="string"&&rule.id.length,"rule must have id");
   assert.ok(Array.isArray(rule.domains)&&rule.domains.length,"rule must have domains");
-  assert.ok(rule.domains.every(d=>/^(?:\*\.)?[a-z0-9.-]+$/i.test(d)),"invalid domain");
+  assert.ok(rule.domains.every(d=>/^(?:\*|(?:\*\.)?[a-z0-9.-]+)$/i.test(d)),"invalid domain");
   assert.ok(Array.isArray(rule.actions),"rule must have actions");
   for(const action of rule.actions){
     assert.ok(["hide","click"].includes(action.type),"unsupported action type");

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Universal Ad Skip",
-  "version": "2.4.1",
+  "version": "2.4.3",
   "description": "Auto skip and mute ads with updateable JSON rules.",
   "permissions": [
     "storage",

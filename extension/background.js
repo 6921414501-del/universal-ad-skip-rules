@@ -7,7 +7,7 @@ function validateFeed(feed) {
   if (!feed || feed.schemaVersion !== 1 || !Array.isArray(feed.rules) || feed.rules.length > 1000) throw Error("Unsupported rules schema");
   return {schemaVersion:1,version:String(feed.version || "unknown").slice(0,80),rules:feed.rules.map(rule => {
     if (!rule || typeof rule.id !== "string" || !Array.isArray(rule.domains) || !Array.isArray(rule.actions)) throw Error("Invalid site rule");
-    const domains = rule.domains.filter(x => typeof x === "string" && /^(?:\*\.)?[a-z0-9.-]+$/i.test(x)).slice(0,50);
+    const domains = rule.domains.filter(x => typeof x === "string" && /^(?:\*|(?:\*\.)?[a-z0-9.-]+)$/i.test(x)).slice(0,50);
     if (!domains.length) throw Error("Missing valid domain");
     const actions = rule.actions.map(a => {
       if (!a || !ACTIONS.has(a.type) || typeof a.selector !== "string" || !a.selector.trim() || a.selector.length > 500) throw Error("Invalid action");
