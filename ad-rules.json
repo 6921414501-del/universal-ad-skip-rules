@@ -1,6 +1,12 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.28.1",
+  "version": "2026.12.28.3",
+  "closeHosts": [
+    "otp789.io",
+    "wingvegas.my",
+    "paheng88.com",
+    "pytabujofobubi.com"
+  ],
   "rules": [
     {
       "id": "foch83",
@@ -309,6 +315,41 @@
           "selector": ".jw-skip.jw-skippable",
           "text": "Skip",
           "exact": false
+        }
+      ]
+    },
+    {
+      "id": "rtb-banner-preroll",
+      "domains": [
+        "*"
+      ],
+      "enabled": true,
+      "actions": [
+        {
+          "type": "click",
+          "kind": "skip",
+          "selector": ".preroll__skip",
+          "text": "ข้ามโฆษณา",
+          "exact": false
+        },
+        {
+          "type": "click",
+          "kind": "close",
+          "selector": ".rtb-popup-close",
+          "text": "",
+          "exact": false
+        },
+        {
+          "type": "hide",
+          "selector": ".rtb-fixed-ad"
+        },
+        {
+          "type": "hide",
+          "selector": ".rtb-banner-grid:not(.rtb-position-popup)"
+        },
+        {
+          "type": "hide",
+          "selector": ".vs a[rel~='sponsored']"
         }
       ]
     }
