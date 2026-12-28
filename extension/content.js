@@ -171,6 +171,8 @@
       for (let i = 0; i < 4; i++) {
         const parent = target.parentElement;
         if (!parent || parent === document.body || parent === document.documentElement || !onlyAdLinks(parent)) break;
+        // A direct child of a grid holds a column: removing it shifts the content into the wrong track.
+        if (parent.parentElement && getComputedStyle(parent.parentElement).display.includes("grid")) break;
         target = parent;
       }
       hideEl(target);
