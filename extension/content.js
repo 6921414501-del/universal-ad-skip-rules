@@ -101,8 +101,14 @@
       mutedMedia.delete(media);
     }
   }
+  // Sites where muting is never applied: every new video there would otherwise start silent.
+  const MUTE_BYPASS_DOMAINS = ["tiktok.com"];
+  function muteBypassed() {
+    const host = location.hostname.toLowerCase();
+    return MUTE_BYPASS_DOMAINS.some(d => host === d || host.endsWith("." + d));
+  }
   function muteAllowed() {
-    return Boolean(settings.enabled && settings.autoSkip && settings.muteWhileSkip);
+    return Boolean(settings.enabled && settings.autoSkip && settings.muteWhileSkip && !muteBypassed());
   }
   function currentRules() {
     return settings.enabled ?
