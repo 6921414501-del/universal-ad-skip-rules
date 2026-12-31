@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.31.5",
+  "version": "2026.12.31.6",
   "closeHosts": [
     "otp789.io",
     "wingvegas.my",
@@ -10,7 +10,8 @@
     "fhvfd.com",
     "anym8.com",
     "debet.vin",
-    "thequizgo.com"
+    "thequizgo.com",
+    "excavatenearbywand.com"
   ],
   "rules": [
     {
