@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.31.6",
+  "version": "2026.12.31.7",
   "closeHosts": [
     "otp789.io",
     "wingvegas.my",
@@ -356,6 +356,31 @@
         {
           "type": "hide",
           "selector": ".vs a[rel~='sponsored']"
+        }
+      ]
+    },
+    {
+      "id": "animeruka-ads",
+      "domains": [
+        "*"
+      ],
+      "enabled": true,
+      "actions": [
+        {
+          "type": "hide",
+          "selector": ".ar-adgrid"
+        },
+        {
+          "type": "hide",
+          "selector": "#box-side-l:has(a img)"
+        },
+        {
+          "type": "hide",
+          "selector": "#box-side-r:has(a img)"
+        },
+        {
+          "type": "hide",
+          "selector": "#box-footer-fix:has(a img)"
         }
       ]
     }
