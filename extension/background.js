@@ -36,6 +36,8 @@ async function refreshRules() {
     if (raw.length > 1024 * 1024) throw Error("Feed exceeds 1 MB");
     const rulesFeed = validateFeed(JSON.parse(raw));
     await chrome.storage.local.set({rulesFeed,lastUpdated:new Date().toISOString(),lastError:""});
+    // Also close ad tabs that were already open before this update.
+    await closeOpenAdTabs().catch(console.error);
     return {ok:true,version:rulesFeed.version,count:rulesFeed.rules.length};
   } catch (error) {
     const message = String(error.message || error).slice(0,240);
@@ -72,6 +74,10 @@ async function closeAdTab(tabId, address) {
   if (settings.enabled === false || settings.autoClose === false) return;
   if (!isCloseHost(address, rulesFeed?.closeHosts || [])) return;
   await chrome.tabs.remove(tabId);
+}
+async function closeOpenAdTabs() {
+  const tabs = await chrome.tabs.query({});
+  await Promise.allSettled(tabs.map(tab => closeAdTab(tab.id, tab.url)));
 }
 chrome.tabs.onUpdated.addListener((tabId, info) => {
   if (info.url) closeAdTab(tabId, info.url).catch(console.error);
